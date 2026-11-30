@@ -101,6 +101,7 @@ sailwright provision local
 
 ```text
 .
+├── AGENTS.md                    # instructions for coding agents
 ├── ansible-role-sources.yml     # tells Sailwright where roles and playbooks live
 ├── playbooks/
 │   └── team-setup.yml           # the team setup; your tools and Git defaults
@@ -156,6 +157,14 @@ sources:
 
 From then on, `sailwright provision local` pulls the latest version before each
 run.
+
+## Working with coding agents
+
+[`AGENTS.md`](AGENTS.md) (also loaded through [`CLAUDE.md`](CLAUDE.md)) tells
+coding agents how to work in this repository and how to report problems back:
+bugs in Sailwright or this template as issues, general improvements as pull
+requests, always after you approved the exact text and with private details
+removed. Keep it in your copy so the agents you use help improve Sailwright.
 
 ## Continuous integration
 
