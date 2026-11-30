@@ -34,25 +34,17 @@ The tools you can choose are listed in
 
 ### 3. Preview the changes
 
-Point Sailwright at this repo and run in check mode. Check mode only compares
-your machine with the setup and changes nothing.
-
-macOS and Linux:
+Run Sailwright in check mode from the root of your copy. It finds
+`ansible-role-sources.yml` in the current directory on its own and prints the
+path it uses. Check mode only compares your machine with the setup and changes
+nothing.
 
 ```bash
-export DEV_ALCHEMY_ROLE_SOURCES_CONFIG="$PWD/ansible-role-sources.yml"
 sailwright provision local --check
 ```
 
-Windows (PowerShell):
-
-```powershell
-$env:DEV_ALCHEMY_ROLE_SOURCES_CONFIG = "$PWD\ansible-role-sources.yml"
-sailwright provision local --check
-```
-
-To keep the setting, add the `export` line to your shell profile (or set the
-variable permanently on Windows).
+Run it from another directory with `--config path/to/ansible-role-sources.yml`
+(or set `DEV_ALCHEMY_ROLE_SOURCES_CONFIG` to that path).
 
 ### 4. Apply it in a VM first
 
