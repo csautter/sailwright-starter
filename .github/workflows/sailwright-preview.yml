@@ -43,8 +43,6 @@ jobs:
         run: sailwright install
 
       - name: Preview the team setup
-        env:
-          DEV_ALCHEMY_ROLE_SOURCES_CONFIG: ${{ github.workspace }}/ansible-role-sources.yml
         run: sailwright provision local --check
 
   windows:
@@ -66,6 +64,4 @@ jobs:
         run: sailwright install
 
       - name: Preview the team setup
-        env:
-          DEV_ALCHEMY_ROLE_SOURCES_CONFIG: ${{ github.workspace }}\ansible-role-sources.yml
         run: sailwright provision local --check --yes

@@ -34,25 +34,17 @@ The tools you can choose are listed in
 
 ### 3. Preview the changes
 
-Point Sailwright at this repo and run in check mode. Check mode only compares
-your machine with the setup and changes nothing.
-
-macOS and Linux:
+Run Sailwright in check mode from the root of your copy. It finds
+`ansible-role-sources.yml` in the current directory on its own and prints the
+path it uses. Check mode only compares your machine with the setup and changes
+nothing.
 
 ```bash
-export DEV_ALCHEMY_ROLE_SOURCES_CONFIG="$PWD/ansible-role-sources.yml"
 sailwright provision local --check
 ```
 
-Windows (PowerShell):
-
-```powershell
-$env:DEV_ALCHEMY_ROLE_SOURCES_CONFIG = "$PWD\ansible-role-sources.yml"
-sailwright provision local --check
-```
-
-To keep the setting, add the `export` line to your shell profile (or set the
-variable permanently on Windows).
+Run it from another directory with `--config path/to/ansible-role-sources.yml`
+(or set `DEV_ALCHEMY_ROLE_SOURCES_CONFIG` to that path).
 
 ### 4. Apply it in a VM first
 
@@ -101,6 +93,7 @@ sailwright provision local
 
 ```text
 .
+├── AGENTS.md                    # instructions for coding agents
 ├── ansible-role-sources.yml     # tells Sailwright where roles and playbooks live
 ├── playbooks/
 │   └── team-setup.yml           # the team setup; your tools and Git defaults
@@ -156,6 +149,14 @@ sources:
 
 From then on, `sailwright provision local` pulls the latest version before each
 run.
+
+## Working with coding agents
+
+[`AGENTS.md`](AGENTS.md) (also loaded through [`CLAUDE.md`](CLAUDE.md)) tells
+coding agents how to work in this repository and how to report problems back:
+bugs in Sailwright or this template as issues, general improvements as pull
+requests, always after you approved the exact text and with private details
+removed. Keep it in your copy so the agents you use help improve Sailwright.
 
 ## Continuous integration
 
